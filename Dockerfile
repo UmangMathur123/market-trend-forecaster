@@ -24,7 +24,7 @@ RUN mkdir -p /app/data /app/saved_models
 EXPOSE 8501
 
 # 7. Healthcheck define karein
-HEALTHCHECK CMD curl --fail http://localhost:8501/_stcore/health || exit 1
+HEALTHCHECK CMD sh -c "curl --fail http://localhost:${PORT:-8501}/_stcore/health || exit 1"
 
-# 8. App run karne ka command
-ENTRYPOINT ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+# 8. App run karne ka command (Render ke dynamic $PORT aur local 8501 dono ke liye)
+CMD ["sh", "-c", "streamlit run app.py --server.port=${PORT:-8501} --server.address=0.0.0.0 --server.headless=true"]

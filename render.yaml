@@ -1,0 +1,44 @@
+# ==============================================================================
+# Render Blueprint - MarketTrend Forecaster (Docker Web Service + Key Value Redis)
+# Docs: https://render.com/docs/blueprint-spec
+# ==============================================================================
+
+services:
+  - type: web
+    name: market-trend-forecaster
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: markettrend-redis
+          property: connectionString
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USE_TLS
+        value: "true"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: CLOUDFLARE_TURNSTILE_SITE_KEY
+        sync: false
+      - key: CLOUDFLARE_TURNSTILE_SECRET_KEY
+        sync: false
+      - key: CLOUDFLARE_AUTH_WORKER_URL
+        sync: false
+      - key: CLOUDFLARE_AUTH_API_KEY
+        sync: false
+
+  - type: keyvalue
+    name: markettrend-redis
+    region: singapore
+    plan: free
+    maxmemoryPolicy: allkeys-lru
