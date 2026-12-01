@@ -1,5 +1,9 @@
 # 📈 Gold, Silver & USD/INR Market Trend Analysis and Forecasting System
 
+[![Live App](https://img.shields.io/badge/🚀%20Live%20Demo-Open%20App-059669?style=for-the-badge)](https://market-trend-forecaster-i3qd.onrender.com)
+
+> **Live Hosted Dashboard:** **[https://market-trend-forecaster-i3qd.onrender.com](https://market-trend-forecaster-i3qd.onrender.com)** *(Hosted on Render with Docker + Redis)*
+
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B.svg)](https://streamlit.io/)
 [![Plotly](https://img.shields.io/badge/Charts-Plotly-3F4F75.svg)](https://plotly.com/)
