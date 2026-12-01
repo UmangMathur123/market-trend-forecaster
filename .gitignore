@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.*
+!.env.example
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.cover
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Project generated artifacts (keep .gitkeep and sample files)
+saved_models/*.joblib
+saved_models/*.json
+!saved_models/.gitkeep
+data/sample/*.csv
+!data/sample/gold_sample.csv
+!data/sample/silver_sample.csv
+!data/sample/usd_inr_sample.csv
+
+# Logs & temp
+*.log
+temp/
+tmp/
+
+# Local SQLite database (never commit user credentials/emails)
+data/*.db
+data/*.db-journal

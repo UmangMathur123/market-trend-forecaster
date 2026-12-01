@@ -1,0 +1,8 @@
+# ========================================================
+# Optional Dependencies
+# Prophet has heavy C++ toolchain requirements (CmdStanPy).
+# Install only if Prophet forecasting is required:
+#     pip install -r requirements-optional.txt
+# ========================================================
+
+prophet>=1.1.5

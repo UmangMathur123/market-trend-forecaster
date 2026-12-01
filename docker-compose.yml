@@ -1,0 +1,44 @@
+# ==============================================================================
+# MarketTrend Forecaster - Docker Compose (Streamlit App + Redis)
+# Usage:
+#   docker compose up --build -d
+# ==============================================================================
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: markettrend-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: markettrend-app
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./data:/app/data
+      - ./saved_models:/app/saved_models
+
+volumes:
+  redis_data:

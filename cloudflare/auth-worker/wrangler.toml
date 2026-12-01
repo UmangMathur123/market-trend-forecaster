@@ -1,0 +1,9 @@
+name = "markettrend-auth-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Configure secrets with Wrangler before deploying:
+#   npx wrangler secret put AUTH_API_KEY
+#   npx wrangler secret put TURNSTILE_SECRET_KEY
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put FROM_EMAIL
